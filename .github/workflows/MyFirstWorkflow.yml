@@ -2,18 +2,19 @@
 name: My First Workflow
 on:
   push:
-    branches:
+    branches: 
       - main
-    workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
   first_job:
     name: My first job
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello world from ${{ github.actor }}"
-      
-      
+      - run: |
+          echo "Hello ${{ vars.WHO_TO_GREET }} 👋 from ${{ github.actor }}." 
+          echo "My secret is 🤫 ${{ secrets.MY_SECRET }}."
+          echo "Current branch is '${{ github.ref }}'."
       - name: Checkout
         uses: actions/checkout@v7.0.0
       - run: tree
